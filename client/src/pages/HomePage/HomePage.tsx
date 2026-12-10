@@ -1,28 +1,38 @@
-import { Hero } from '@/components/sections/Hero/Hero';
-import { StatsBand } from '@/components/sections/StatsBand/StatsBand';
-import { Capabilities } from '@/components/sections/Capabilities/Capabilities';
-import { IndustriesStrip } from '@/components/sections/IndustriesStrip/IndustriesStrip';
-import { Testimonial } from '@/components/sections/Testimonial/Testimonial';
-import { Reviews } from '@/components/sections/Reviews/Reviews';
-import { LeadCta } from '@/components/sections/LeadCta/LeadCta';
+import { RetreadBand } from '@/components/retread3d/RetreadBand';
+import {
+  ContactBlock,
+  ExportBand,
+  HomeHero,
+  IndustryStrip,
+  LeaderQuote,
+  ProductBento,
+  StatsRow,
+  SustainBand,
+  TreadPatterns,
+  WhyManna,
+} from '@/components/home/HomeSections';
 
 /**
- * Section order for the marketing homepage.
+ * Manna 2.0 homepage.
  *
  * The order also fixes the nav's anchor targets: `#capabilities`, `#industries`,
- * `#about` and `#contact` all resolve to a section rendered here, so nothing in
- * the header or footer points at nothing.
+ * `#about`, `#process`, `#export` and `#contact` all resolve to a section here.
  */
 export function HomePage() {
   return (
     <>
-      <Hero />
-      <StatsBand />
-      <Capabilities />
-      <IndustriesStrip />
-      <Testimonial />
-      <Reviews />
-      <LeadCta />
+      <HomeHero />
+      <IndustryStrip />
+      {/* 3D band: the pile, one casing lifted out, and the pinned five-step process. */}
+      <RetreadBand />
+      <StatsRow />
+      <ProductBento />
+      <TreadPatterns />
+      <WhyManna />
+      <SustainBand />
+      <LeaderQuote />
+      <ExportBand />
+      <ContactBlock />
     </>
   );
 }

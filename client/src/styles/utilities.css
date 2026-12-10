@@ -56,8 +56,11 @@
   }
 }
 
+/* `backwards`, not `both`: a fill that outlives the animation keeps a transform
+   on <main>, which makes it the containing block for position: fixed and
+   breaks the pinned sections of the homepage 3D band. */
 [data-page] {
-  animation: rise var(--dur-slow) var(--ease) both;
+  animation: rise var(--dur-slow) var(--ease) backwards;
 }
 
 /* Staggered entrance for a stack of elements inside a page or panel.

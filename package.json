@@ -2,13 +2,15 @@
   "name": "manna-website",
   "private": true,
   "version": "0.1.0",
-  "description": "Manna Rubber marketing site — React + TypeScript client, Express + TypeScript API",
+  "description": "Manna Rubber marketing site — React + TypeScript client, Express + TypeScript API, Next.js 3D site (web/)",
   "scripts": {
-    "install:all": "npm install --prefix client && npm install --prefix server",
+    "install:all": "npm install --prefix client && npm install --prefix server && npm install --prefix web",
+    "dev:3d": "node scripts/dev-all.mjs --open",
+    "dev:web": "npm run dev --prefix web",
     "dev:client": "npm run dev --prefix client",
     "dev:server": "npm run dev --prefix server",
-    "build": "npm run build --prefix client && npm run build --prefix server",
+    "build": "npm run build --prefix client && npm run build --prefix server && npm run build --prefix web",
     "start": "npm run start --prefix server",
-    "typecheck": "npm run typecheck --prefix client && npm run typecheck --prefix server"
+    "typecheck": "npm run typecheck --prefix client && npm run typecheck --prefix server && npm run typecheck --prefix web"
   }
 }

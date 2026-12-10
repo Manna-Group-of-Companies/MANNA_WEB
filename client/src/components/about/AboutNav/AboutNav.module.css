@@ -78,6 +78,7 @@
     border-left: 0;
     border-bottom: 1px solid var(--c-line);
     overflow-x: auto;
+    scroll-padding-inline: var(--wrap-pad);
     scrollbar-width: thin;
     /* Momentum scrolling, and each item settles under the finger. */
     scroll-snap-type: x proximity;

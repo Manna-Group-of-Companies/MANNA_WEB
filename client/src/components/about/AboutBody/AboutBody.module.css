@@ -223,7 +223,7 @@
 
 .milestone:hover::before {
   transform: translateX(-50%) scale(1.45);
-  box-shadow: 0 0 0 5px rgba(244, 121, 32, 0.16);
+  box-shadow: 0 0 0 5px rgba(255, 90, 31, 0.16);
 }
 
 .period {

@@ -11,6 +11,14 @@
 
 .card {
   --card-pad: clamp(1.125rem, 1.6vw, 1.5rem);
+  /* The card is a dark panel on the bone page: re-scope ink to light. */
+  --c-ink: #ffffff;
+  --c-ink-soft: #e6e2db;
+  --c-ink-muted: #b9b4ac;
+  --c-ink-faint: #a8a39b;
+  --c-line: rgba(255, 255, 255, 0.12);
+  --c-line-strong: rgba(255, 255, 255, 0.3);
+  color: var(--c-ink);
 
   position: relative;
   display: flex;
@@ -55,19 +63,19 @@
 
 /* Tones — the wash reads as a lit surface, brightest at the top corner. */
 .card[data-tone='ink'] {
-  --card-wash: linear-gradient(168deg, #171b25 0%, #0b0d13 48%, #05060a 100%);
+  --card-wash: linear-gradient(168deg, #232120 0%, #141312 48%, #0a0a0a 100%);
 }
 
 .card[data-tone='teal'] {
-  --card-wash: linear-gradient(168deg, #12433c 0%, #0a221f 50%, #050e0d 100%);
+  --card-wash: linear-gradient(168deg, #1c2690 0%, #121a6b 50%, #0a0f3d 100%);
 }
 
 .card[data-tone='clay'] {
-  --card-wash: linear-gradient(168deg, #4b3421 0%, #2a1c11 50%, #120c07 100%);
+  --card-wash: linear-gradient(168deg, #7a2e10 0%, #3d170a 50%, #160804 100%);
 }
 
 .card[data-tone='slate'] {
-  --card-wash: linear-gradient(168deg, #262a31 0%, #14161a 50%, #08090b 100%);
+  --card-wash: linear-gradient(168deg, #2b2926 0%, #181715 50%, #0a0a0a 100%);
 }
 
 /* ── Copy ──────────────────────────────────────────────────────── */

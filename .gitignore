@@ -4,3 +4,7 @@ dist
 .env.local
 .DS_Store
 *.log
+
+# Local backups and transfer files
+_transfer/
+.next/

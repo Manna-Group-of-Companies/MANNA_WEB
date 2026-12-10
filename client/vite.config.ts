@@ -10,7 +10,8 @@ export default defineConfig({
     },
   },
   server: {
-    port: 5173,
+    // 5173 sits in a port range Windows reserves on some PCs (EACCES), so use 3000.
+    port: 3000,
     open: true,
     proxy: {
       // Forward API calls to the Express server in ../server
@@ -20,8 +21,22 @@ export default defineConfig({
       },
     },
   },
+  // `vite preview` (production check) serves on the same port and keeps the /api proxy.
+  preview: {
+    port: 3000,
+    open: true,
+    proxy: {
+      '/api': {
+        target: 'http://localhost:4000',
+        changeOrigin: true,
+      },
+    },
+  },
   build: {
     outDir: 'dist',
     sourcemap: true,
+    // The lazily loaded 3D scene (three.js + the Rapier physics engine) is one
+    // large chunk by design; it never blocks the first paint.
+    chunkSizeWarningLimit: 3500,
   },
 });

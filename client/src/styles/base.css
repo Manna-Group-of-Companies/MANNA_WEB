@@ -17,8 +17,8 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 24px);
   /* Paint the root too, so the canvas never shows through. */
-  background-color: #000000;
-  color-scheme: dark;
+  background-color: #f5f2ec;
+  color-scheme: light;
 }
 
 body {
@@ -157,4 +157,23 @@ button {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ------------------------------------------------------------------
+   Page atmosphere: soft teal and orange light fixed behind everything.
+   Sections with their own background sit on top of it; the glow shows
+   through the ones that are transparent and around the edges.
+------------------------------------------------------------------- */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--grad-page);
+}
+
+::selection {
+  background: var(--c-brand);
+  color: var(--c-brand-on);
 }

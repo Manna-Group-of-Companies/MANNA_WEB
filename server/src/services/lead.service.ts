@@ -13,6 +13,7 @@ export const leadService = {
       id: randomUUID(),
       email: input.email,
       source: input.source,
+      ...(input.details ? { details: input.details } : {}),
       createdAt: new Date().toISOString(),
       userAgent: context.userAgent ?? null,
     };

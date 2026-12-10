@@ -14,11 +14,21 @@
 }
 
 .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
   font-size: var(--fs-xs);
   font-weight: 600;
   letter-spacing: var(--tr-eyebrow);
   text-transform: uppercase;
   color: var(--c-accent);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 1.75rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--c-accent), var(--c-brand));
 }
 
 .title {

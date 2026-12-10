@@ -73,7 +73,7 @@
 .close:hover,
 .close:focus-visible {
   color: var(--c-brand);
-  background: rgba(244, 121, 32, 0.14);
+  background: rgba(255, 90, 31, 0.14);
 }
 
 /* A one-line notice, a tag and a dismiss button do not share a phone screen.

@@ -1,8 +1,11 @@
-/* Inverted band — the one light moment in the page, for contrast rhythm. */
+/* The one bright moment in the page: a warm gold-to-orange band with dark
+   type (the dark ink reads at ~7:1 on this orange). */
 .section {
   padding-block: var(--section-y);
-  background: var(--c-inverse);
-  color: var(--c-on-ink);
+  background:
+    radial-gradient(70% 120% at 15% 0%, rgba(255, 255, 255, 0.28), transparent 60%),
+    linear-gradient(120deg, #ffd166 0%, #f8a13f 38%, #f47920 70%, #ef5f2a 100%);
+  color: var(--c-brand-on);
 }
 
 .quote {
@@ -37,7 +40,7 @@
 }
 
 .org {
-  color: var(--c-on-ink-muted);
+  color: rgba(23, 15, 6, 0.72);
 }
 
 @media (max-width: 560px) {

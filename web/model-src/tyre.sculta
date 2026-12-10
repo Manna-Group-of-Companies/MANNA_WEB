@@ -1,0 +1,17 @@
+# Truck tyre, axis = Z, metres. Casing = sidewalls + carcass; tread bands sit on top.
+casing = revolve([(0.30,-0.115),(0.33,-0.135),(0.40,-0.150),(0.445,-0.150),(0.468,-0.140),(0.468,0.140),(0.445,0.150),(0.40,0.150),(0.33,0.135),(0.30,0.115)], segs=96)
+  | cut(cyl(0.30, 0.5, segs=96))
+  | mat("rubber_casing", color=(0.06,0.06,0.065), metallic=0.0, roughness=0.85)
+  | smooth(angle=40)
+
+_band = revolve([(0.466,-0.128),(0.490,-0.124),(0.500,-0.110),(0.500,0.110),(0.490,0.124),(0.466,0.128)], segs=96)
+_circ = [torus(0.5, 0.012, segs=96, rings=8, at=(0,0,-0.05+0.1*j)) for j in range(2)]
+_lugsL = [box(0.06, 0.02, 0.07, at=(0.5*cos(i*2*pi/36), 0.5*sin(i*2*pi/36), -0.085), rot=(0,0,i*360/36+20)) for i in range(36)]
+_lugsR = [box(0.06, 0.02, 0.07, at=(0.5*cos((i+0.5)*2*pi/36), 0.5*sin((i+0.5)*2*pi/36), 0.085), rot=(0,0,(i+0.5)*360/36-20)) for i in range(36)]
+tread = _band | cut(cyl(0.462, 0.5, segs=96)) | cut(_circ) | cut(_lugsL) | cut(_lugsR)
+  | mat("rubber_tread", color=(0.045,0.045,0.05), metallic=0.0, roughness=0.6)
+
+_wband = revolve([(0.466,-0.126),(0.480,-0.122),(0.484,-0.110),(0.484,0.110),(0.480,0.122),(0.466,0.126)], segs=96)
+_wcirc = [torus(0.484, 0.006, segs=96, rings=8, at=(0,0,-0.05+0.1*j)) for j in range(2)]
+worn = _wband | cut(cyl(0.462, 0.5, segs=96)) | cut(_wcirc)
+  | mat("rubber_worn", color=(0.16,0.15,0.14), metallic=0.0, roughness=0.95)

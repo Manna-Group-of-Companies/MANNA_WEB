@@ -20,7 +20,7 @@ const SOURCES: Record<'ink' | 'light', string> = {
 };
 
 export function Logo({
-  tone = 'ink',
+  tone = 'light',
   href = '#top',
   onClick,
   className,

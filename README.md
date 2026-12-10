@@ -20,6 +20,21 @@ Vite proxies `/api/*` to the server, so the lead form works in development with
 no extra configuration. Copy `client/.env.example` and `server/.env.example` to
 `.env` if you need to change ports or origins.
 
+## 3D site (web/)
+
+`web/` is a Next.js site with a scroll-driven 3D tyre scene. It runs on port 3000 and sends its contact form to the API in `server/`.
+
+**Windows:** double-click **`start-site.bat`**. It installs packages on the first run, starts the API and the 3D site together, and opens http://localhost:3000 when ready. Keep the window open; close it to stop.
+
+From a terminal:
+
+```bash
+npm install --prefix server && npm install --prefix web   # first time only
+npm run dev:3d                                            # API :4000 + 3D site :3000
+```
+
+Enquiries from the 3D site's form land in `server/data/leads.jsonl` with `source: "3d-site-contact"` and the full details. See `web/README.md` for the model, tuning and performance notes.
+
 ## Google sign-in
 
 `/login` and `/signup` are the same page in two moods. Google is the only

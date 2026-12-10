@@ -16,9 +16,8 @@
   background: var(--btn-bg);
   color: var(--btn-fg);
   font-weight: var(--fw-bold);
-  font-size: var(--fs-xs);
-  letter-spacing: var(--tr-caps);
-  text-transform: uppercase;
+  font-size: var(--fs-sm);
+  letter-spacing: 0;
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
@@ -53,15 +52,20 @@
 
 .lg {
   padding: 1.35rem 2.6rem;
-  font-size: 0.875rem;
+  font-size: 1rem;
 }
 
 /* ── Variants ──────────────────────────────────────────────────── */
 
-/* Primary: white block on the black page. */
+/* Primary: Manna orange, deepening on hover. */
 .dark {
-  --btn-bg: var(--c-inverse);
-  --btn-fg: var(--c-on-ink);
+  --btn-bg: var(--c-brand);
+  --btn-fg: var(--c-brand-on);
+  --btn-border: var(--c-brand);
+  --btn-bg-hover: var(--c-brand-strong);
+  --btn-fg-hover: var(--c-brand-on);
+  --btn-border-hover: var(--c-brand-strong);
+  box-shadow: 0 12px 30px -12px rgba(255, 90, 31, 0.55);
 }
 
 /* Inverted: black block for use on a light band. */
@@ -73,7 +77,10 @@
 .outline {
   --btn-bg: transparent;
   --btn-fg: var(--c-ink);
-  --btn-border: var(--c-line-strong);
+  --btn-border: var(--c-ink);
+  --btn-bg-hover: var(--c-ink);
+  --btn-fg-hover: var(--c-on-ink);
+  --btn-border-hover: var(--c-ink);
 }
 
 .outlineLight {

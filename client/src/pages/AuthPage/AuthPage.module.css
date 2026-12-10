@@ -19,7 +19,7 @@
   background:
     radial-gradient(
       120% 90% at 8% 0%,
-      rgba(244, 121, 32, 0.16) 0%,
+      rgba(255, 90, 31, 0.16) 0%,
       transparent 60%
     ),
     var(--c-surface);

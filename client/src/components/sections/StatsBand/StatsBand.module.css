@@ -1,6 +1,8 @@
 .band {
   padding-block: clamp(3rem, 6vw, 5rem);
-  background: var(--c-paper);
+  background:
+    radial-gradient(60% 120% at 50% 0%, rgba(255, 90, 31, 0.08), transparent 70%),
+    var(--c-surface);
   border-block: 1px solid var(--c-line);
 }
 
@@ -28,6 +30,10 @@
   line-height: 1;
   letter-spacing: var(--tr-display);
   font-variant-numeric: tabular-nums;
+  background: var(--grad-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .label {

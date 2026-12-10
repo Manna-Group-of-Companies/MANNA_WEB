@@ -188,6 +188,7 @@
     margin-inline: calc(var(--wrap-pad) * -1);
     padding-inline: var(--wrap-pad);
     overflow-x: auto;
+    scroll-padding-inline: var(--wrap-pad);
     overscroll-behavior-x: contain;
     scroll-snap-type: x proximity;
     scrollbar-width: none;

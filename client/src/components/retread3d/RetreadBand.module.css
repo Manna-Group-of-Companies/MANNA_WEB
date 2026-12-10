@@ -1,0 +1,454 @@
+/* ------------------------------------------------------------------
+   Homepage 3D band.
+   VOICE  the one ink-dark band on the bone-white Manna 2.0 site: Unbounded
+          display, Manna orange plus cobalt, and a glow that changes colour
+          with each retreading step (--step). It re-scopes the ink tokens so
+          everything inside reads light-on-dark.
+   LAYOUT the canvas sits in a sticky stage behind three sections: hero,
+          spotlight (the lift), and the pinned five-step process.
+------------------------------------------------------------------- */
+
+/* Lenis needs native smooth scrolling off while it drives the page. */
+:global(html.lenis.lenis-smooth) {
+  scroll-behavior: auto !important;
+}
+:global(.lenis.lenis-stopped) {
+  overflow: hidden;
+}
+
+.band {
+  --step: var(--c-brand);
+  --c-paper: #121212;
+  --c-ink: #ffffff;
+  --c-ink-soft: #e6e2db;
+  --c-ink-muted: #b9b4ac;
+  --c-ink-faint: #8e8a83;
+  --c-line: rgba(255, 255, 255, 0.12);
+  --c-line-strong: rgba(255, 255, 255, 0.28);
+  --c-accent: #8c97ff;
+  position: relative;
+  isolation: isolate;
+  color: var(--c-ink);
+  background:
+    radial-gradient(120% 80% at 50% 115%, rgba(255, 90, 31, 0.2), transparent 60%),
+    radial-gradient(60% 50% at 8% 0%, rgba(43, 61, 245, 0.22), transparent 70%),
+    linear-gradient(180deg, #121212 0%, #1a1918 55%, #121212 100%);
+  overflow-x: clip;
+}
+
+/* ── Stage: the sticky canvas behind everything ─────────────────── */
+.stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.stageSticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+}
+
+/* Colour that follows the active process step, behind the tyre. */
+.glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(38% 45% at 70% 52%, color-mix(in srgb, var(--step) 30%, transparent), transparent 70%),
+    radial-gradient(70% 35% at 50% 100%, color-mix(in srgb, var(--step) 18%, transparent), transparent 70%);
+  transition: background 0.8s var(--ease);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  transition: opacity 1s var(--ease);
+}
+
+.canvas canvas {
+  display: block;
+}
+
+/* ── Hero ────────────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  min-height: calc(100vh - var(--chrome-h));
+  min-height: calc(100svh - var(--chrome-h));
+  padding-top: clamp(2.5rem, 7vh, 5.5rem);
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tr-eyebrow);
+  text-transform: uppercase;
+  color: var(--c-ink-muted);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 2rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--c-accent), var(--c-brand));
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 7.2vw, 6.25rem);
+  font-weight: var(--fw-display);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  max-width: 12ch;
+  text-wrap: balance;
+}
+
+.titleGlow {
+  font-weight: var(--fw-heading);
+  background: linear-gradient(95deg, #ffb547 0%, var(--c-brand) 55%, #ff7a45 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 60px rgba(255, 90, 31, 0.25);
+}
+
+.lede {
+  max-width: 46ch;
+  font-size: var(--fs-lede);
+  line-height: 1.5;
+  color: var(--c-ink-soft);
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.ctaPrimary {
+  --btn-bg: var(--c-brand);
+  --btn-fg: var(--c-brand-on);
+  --btn-border: var(--c-brand);
+  --btn-bg-hover: var(--c-gold);
+  --btn-fg-hover: var(--c-brand-on);
+  --btn-border-hover: var(--c-gold);
+  box-shadow: 0 10px 40px -10px rgba(255, 90, 31, 0.6);
+}
+
+.scrollHint {
+  position: absolute;
+  left: 50%;
+  bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  transform: translateX(-50%);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--c-ink-faint);
+}
+
+.scrollHint i {
+  width: 1px;
+  height: 2.5rem;
+  background: linear-gradient(var(--c-brand), transparent);
+  animation: hint 1.8s var(--ease) infinite;
+}
+
+@keyframes hint {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* ── Spotlight (the lift) ───────────────────────────────────────── */
+.spotlight {
+  position: relative;
+  z-index: 1;
+}
+
+.spotSticky {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  height: 100vh;
+  height: 100svh;
+}
+
+.spotCopy {
+  max-width: 24rem;
+}
+
+.spotTitle {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-display);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tr-display);
+}
+
+.spotBody {
+  margin-top: 1.25rem;
+  color: var(--c-ink-soft);
+}
+
+/* ── Process (pinned) ───────────────────────────────────────────── */
+.process {
+  position: relative;
+  z-index: 1;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.processInner {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-top: var(--header-h);
+}
+
+.processCol {
+  width: min(100%, 30rem);
+}
+
+.processRow {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+.rail {
+  position: relative;
+  flex: none;
+  width: 2px;
+  background: var(--c-line);
+}
+
+.railFill {
+  position: absolute;
+  inset: 0;
+  transform: scaleY(0);
+  transform-origin: top;
+  background: linear-gradient(var(--c-accent), var(--c-brand), var(--c-accent), var(--c-brand), var(--c-gold));
+}
+
+.steps {
+  position: relative;
+  flex: 1;
+  min-height: 21rem;
+  list-style: none;
+  padding: 0;
+}
+
+.step {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(2rem);
+  pointer-events: none;
+  transition:
+    opacity 0.6s var(--ease),
+    transform 0.6s var(--ease);
+}
+
+.step[data-state='past'] {
+  transform: translateY(-2rem);
+}
+
+.step[data-state='active'] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.stepNum {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.12em;
+  color: var(--c, var(--c-brand));
+}
+
+.stepNum span {
+  color: var(--c-ink-faint);
+}
+
+.stepTitle {
+  margin-top: 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+  font-weight: var(--fw-display);
+  line-height: 1;
+  letter-spacing: var(--tr-display);
+}
+
+.stepTag {
+  display: inline-block;
+  margin-top: 0.9rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--c, var(--c-brand)) 55%, transparent);
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--c, var(--c-brand)) 14%, transparent);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+  color: var(--c, var(--c-brand));
+}
+
+.stepBody {
+  margin-top: 1.25rem;
+  max-width: 34rem;
+  color: var(--c-ink-soft);
+  font-size: var(--fs-lede);
+  line-height: 1.55;
+}
+
+.dots {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding-left: calc(2rem + 2px);
+}
+
+.dots span {
+  width: 1rem;
+  height: 4px;
+  border-radius: var(--r-pill);
+  background: var(--c-line-strong);
+  transition:
+    width 0.5s var(--ease),
+    background 0.5s var(--ease);
+}
+
+.dots span[data-state='past'] {
+  background: color-mix(in srgb, var(--c) 55%, transparent);
+}
+
+.dots span[data-state='active'] {
+  width: 2.75rem;
+  background: var(--c);
+}
+
+/* ── Product carousel, kept just below the band ─────────────────── */
+.carouselWrap {
+  padding-block: clamp(2rem, 4vw, 3.5rem);
+  background: var(--c-paper);
+}
+
+/* ── Still-image fallback ───────────────────────────────────────── */
+.heroStatic {
+  overflow: hidden;
+}
+
+.heroImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom;
+  z-index: -1;
+}
+
+.processStatic {
+  padding-block: var(--section-y);
+}
+
+.processStaticGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.tyreImg {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--r-lg);
+}
+
+.staticList {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.staticTitle {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-heading);
+}
+
+.staticTitle span {
+  font-size: var(--fs-sm);
+  color: var(--c-ink-muted);
+}
+
+/* ── Phones / portrait: copy below the tyre ─────────────────────── */
+@media (max-width: 900px), (orientation: portrait) {
+  .spotSticky {
+    align-items: flex-end;
+    padding-bottom: 3.5rem;
+  }
+
+  .processInner {
+    align-items: flex-end;
+    padding-bottom: 2.5rem;
+  }
+
+  .process::after {
+    content: '';
+    position: absolute;
+    inset: 45% 0 0;
+    z-index: -1;
+    background: linear-gradient(transparent, rgba(18, 18, 18, 0.92) 40%);
+  }
+
+  .steps {
+    min-height: 15.5rem;
+  }
+
+  .stepBody {
+    font-size: var(--fs-body);
+  }
+
+  .rail {
+    display: none;
+  }
+
+  .processRow {
+    margin-top: 1rem;
+  }
+
+  .dots {
+    padding-left: 0;
+  }
+
+  .processStaticGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

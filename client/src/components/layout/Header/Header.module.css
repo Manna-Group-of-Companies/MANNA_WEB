@@ -9,7 +9,7 @@
 
 .isScrolled {
   border-bottom-color: var(--c-line);
-  background: rgba(0, 0, 0, 0.86);
+  background: rgba(245, 242, 236, 0.88);
   backdrop-filter: saturate(150%) blur(14px);
 }
 
@@ -73,12 +73,11 @@
      an open bottom edge would hang over nothing. */
   border: 1px solid transparent;
   background: transparent;
-  font-size: var(--fs-xs);
+  font-size: var(--fs-body);
   font-weight: var(--fw-medium);
-  letter-spacing: var(--tr-caps);
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--c-ink);
-  opacity: 0.82;
+  opacity: 0.9;
   transition:
     color var(--dur) var(--ease),
     opacity var(--dur) var(--ease),
@@ -351,12 +350,11 @@
 
 /* ── Right-hand actions ────────────────────────────────────────── */
 .quiet {
-  font-size: var(--fs-xs);
+  font-size: var(--fs-body);
   font-weight: var(--fw-medium);
-  letter-spacing: var(--tr-caps);
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--c-ink);
-  opacity: 0.82;
+  opacity: 0.9;
   transition:
     color var(--dur) var(--ease),
     opacity var(--dur) var(--ease);

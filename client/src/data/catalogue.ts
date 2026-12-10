@@ -277,6 +277,7 @@ const retreading: CatalogueProduct[] = [
     description:
       'Precured tread rubber (PCTR) retreading renews a sound casing with a new tread, at a fraction of the oil a new tyre would take to build. Send the casing size and the route it runs and we will confirm the pattern and gauge.',
     pattern: 'rings',
+    image: treadArt('transport'),
     chips: [
       { label: 'Process', value: 'PCTR', at: 'top-right' },
       { label: 'Sizes', value: '1000×20 – 1200×20', at: 'bottom-left' },
@@ -309,6 +310,7 @@ const retreading: CatalogueProduct[] = [
     description:
       'PCTR retreading configured for radial construction casings. Radial casings hold their shape well through multiple lives, which is what makes retreading them worth doing.',
     pattern: 'rings',
+    image: treadArt('roadstar'),
     chips: [
       { label: 'Process', value: 'PCTR', at: 'top-right' },
       { label: 'Casing', value: 'Radial', at: 'bottom-left' },
@@ -342,6 +344,7 @@ const retreading: CatalogueProduct[] = [
     description:
       'PCTR retreading configured for nylon bias-ply casings, still the mainstay on many regional and off-highway fleets.',
     pattern: 'weave',
+    image: treadArt('viking'),
     chips: [
       { label: 'Process', value: 'PCTR', at: 'top-right' },
       { label: 'Casing', value: 'Nylon bias-ply', at: 'bottom-left' },
@@ -375,6 +378,7 @@ const retreading: CatalogueProduct[] = [
     description:
       'PCTR retreading for off-road duty — earthmovers, loaders and site plant, where casings are expensive and abrasion is the limiting factor.',
     pattern: 'tread',
+    image: treadArt('mine-special-ml'),
     badge: 'Off road',
     chips: [
       { label: 'Process', value: 'PCTR', at: 'top-right' },
@@ -409,6 +413,7 @@ const retreading: CatalogueProduct[] = [
     description:
       'In the hot process the tread is moulded and cured directly onto the prepared casing, forming the pattern in the press rather than applying a precured strip.',
     pattern: 'grid',
+    image: treadArt('lug-master'),
     chips: [
       { label: 'Process', value: 'Hot cure', at: 'top-right' },
       { label: 'Tread', value: 'Moulded on', at: 'bottom-left' },

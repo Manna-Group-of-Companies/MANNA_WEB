@@ -1,101 +1,92 @@
 /* ------------------------------------------------------------------
    Design tokens — the single source of truth for the visual language.
 
-   Dark editorial theme: black page, white ink, square-cornered buttons,
-   oversized light-weight display type. "Ink" is the foreground you write
-   with, "paper" is the surface you write on — so on this theme ink is
-   white and paper is black.
+   Manna 2.0: bone-white page, ink type, Manna orange plus cobalt blue,
+   pill buttons, rounded bento cards, Unbounded headlines over DM Sans.
 ------------------------------------------------------------------- */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
   /* ── Surfaces ───────────────────────────────────────────────── */
-  --c-paper: #000000;
-  --c-surface: #0c0c0e;
-  --c-surface-2: #151517;
-  --c-surface-3: #1e1e21;
-  /* Light surface used for primary buttons and the inverted band. */
-  --c-inverse: #ffffff;
+  /* Manna 2.0: bone-white page, white cards, warm sand for quiet panels.
+     "Paper" is the surface you write on, "ink" the colour you write with. */
+  --c-paper: #f5f2ec;
+  --c-surface: #ffffff;
+  --c-surface-2: #fbf9f5;
+  --c-surface-3: #eae4d8;
+  /* Ink-filled surface: primary buttons, the process band, the footer CTA. */
+  --c-inverse: #121212;
 
   /* ── Foreground ─────────────────────────────────────────────── */
-  --c-ink: #ffffff;
-  --c-ink-soft: #d8d8db;
-  --c-ink-muted: #a2a2a7;
-  --c-ink-faint: #737378;
-  /* Text sitting on --c-inverse or on an ink-filled button. */
-  --c-on-ink: #0b0b0c;
-  --c-on-ink-muted: #5b5c60;
+  --c-ink: #121212;
+  --c-ink-soft: #2b2926;
+  --c-ink-muted: #55524d;
+  --c-ink-faint: #6f6b64;
+  /* Text sitting on --c-inverse. */
+  --c-on-ink: #ffffff;
+  --c-on-ink-muted: #b9b4ac;
 
   /* ── Lines ──────────────────────────────────────────────────── */
-  --c-line: rgba(255, 255, 255, 0.13);
-  --c-line-strong: rgba(255, 255, 255, 0.34);
+  --c-line: #ddd6c9;
+  --c-line-strong: #c4baa8;
 
   /* ── Brand ──────────────────────────────────────────────────── */
-  /* Manna orange. Carries the logo mark and every hover state — nav links
-     and buttons alike. */
-  --c-brand: #f47920;
-  /* Text sitting on an orange fill. White on this orange only reaches ~2.9:1,
-     so filled orange takes a near-black label (~7:1) instead. */
-  --c-brand-on: #170f06;
-  /* Pressed / deepened orange, for a filled button that is already orange. */
-  --c-brand-strong: #d9640d;
+  /* Manna orange: the logo dot, primary actions, hovers. */
+  --c-brand: #ff5a1f;
+  /* Near-black label on orange (~6:1); white on this orange fails. */
+  --c-brand-on: #121212;
+  --c-brand-strong: #e8470f;
+  /* Orange text on bone/white must be darker to pass 4.5:1. */
+  --c-brand-text: #c23a08;
+  --c-brand-soft: #ffe3d6;
 
-  /* ── Accent ─────────────────────────────────────────────────── */
-  --c-accent: #7fd8c9;
-  --c-accent-soft: rgba(127, 216, 201, 0.14);
-  --c-danger: #ff8b83;
+  /* ── Second colour: cobalt ──────────────────────────────────── */
+  --c-accent: #2b3df5;
+  --c-accent-soft: #dde2ff;
+  --c-accent-deep: #121a6b;
 
-  --c-focus: #7fd8c9;
+  --c-gold: #ffb547;
+  --grad-brand: linear-gradient(95deg, #ff5a1f 0%, #e8470f 100%);
+  --grad-page: none;
+  --c-danger: #c62828;
+
+  --c-focus: #2b3df5;
 
   /* ── Typography ─────────────────────────────────────────────── */
-
-  /* Body: neutral grotesque. */
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
     Roboto, Helvetica, Arial, sans-serif;
+  /* Headlines: Unbounded, a wide geometric display face. */
+  --font-display: 'Unbounded', 'DM Sans', ui-sans-serif, system-ui, Arial,
+    sans-serif;
+  /* Micro-labels and figures. */
+  --font-label: 'Space Grotesk', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Unbounded', ui-sans-serif, system-ui, sans-serif;
 
-  /* Display: headline face.
-     The reference page sets its headings in Squarespace Sans, a proprietary
-     brand typeface that cannot be redistributed. 'Inter Tight' is the closest
-     free equivalent — a tight-set grotesque drawn for display sizes. The
-     Helvetica entries let machines that already license those faces use them.
-     Drop a licensed Squarespace Sans / Söhne at the front of this stack and
-     every heading picks it up. */
-  --font-display: 'Inter Tight', 'Squarespace Sans', 'Helvetica Neue',
-    Helvetica, 'Inter', ui-sans-serif, system-ui, Arial, sans-serif;
-
-  /* Testimony: the reviews band is the one place the site speaks in
-     somebody else's voice, and the one place a serif appears. Newsreader
-     carries a real optical-size axis, so display and body sizes use the
-     cut drawn for them rather than one scaled up. */
-  --font-serif: 'Newsreader', ui-serif, Georgia, 'Times New Roman', serif;
-
-  --fs-display: clamp(2.375rem, 5.3vw, 4.75rem);
-  --fs-h1: clamp(2.25rem, 5.2vw, 4rem);
-  --fs-h2: clamp(1.875rem, 3.6vw, 3rem);
-  --fs-h3: clamp(1.25rem, 1.8vw, 1.5rem);
+  --fs-display: clamp(2.375rem, 6vw, 5.5rem);
+  --fs-h1: clamp(2rem, 4.6vw, 3.5rem);
+  --fs-h2: clamp(1.75rem, 3.4vw, 3rem);
+  --fs-h3: clamp(1.125rem, 1.6vw, 1.375rem);
   --fs-lede: clamp(1.0625rem, 1.4vw, 1.3125rem);
   --fs-body: 1rem;
   --fs-sm: 0.9375rem;
   --fs-xs: 0.8125rem;
 
-  /* Display type is set light and tight, the way the reference sets it. */
-  --fw-display: 300;
-  --fw-heading: 400;
+  --fw-display: 700;
+  --fw-heading: 600;
   --fw-medium: 500;
   --fw-bold: 600;
 
-  --lh-tight: 1.04;
-  --lh-snug: 1.16;
-  --lh-body: 1.62;
+  --lh-tight: 1;
+  --lh-snug: 1.12;
+  --lh-body: 1.6;
 
-  --tr-display: -0.025em;
+  --tr-display: -0.045em;
   --tr-heading: -0.02em;
-  --tr-eyebrow: 0.14em;
-  /* Uppercase micro-labels: nav items and button captions. */
-  --tr-caps: 0.09em;
+  --tr-eyebrow: 0.08em;
+  --tr-caps: 0.06em;
 
-  /* ── Space ──────────────────────────────────────────────────── */
+/* ── Space ──────────────────────────────────────────────────── */
   --sp-1: 0.25rem;
   --sp-2: 0.5rem;
   --sp-3: 0.75rem;
@@ -112,17 +103,18 @@
   --wrap-pad: clamp(1.25rem, 4vw, 2.5rem);
 
   /* ── Radius ─────────────────────────────────────────────────── */
-  /* Buttons and tabs are square on this theme. */
-  --r-btn: 0px;
-  --r-sm: 4px;
-  --r-md: 8px;
-  --r-lg: 14px;
+  /* Manna 2.0 is soft: pill buttons, deeply rounded cards. */
+  --r-btn: 999px;
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 28px;
+  --r-xl: 40px;
   --r-pill: 999px;
 
   /* ── Shadow & motion ────────────────────────────────────────── */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
-  --shadow-md: 0 18px 40px -18px rgba(0, 0, 0, 0.85);
-  --shadow-lg: 0 48px 90px -44px rgba(0, 0, 0, 0.95);
+  --shadow-sm: 0 1px 2px rgba(18, 18, 18, 0.06);
+  --shadow-md: 0 18px 40px -22px rgba(18, 18, 18, 0.28);
+  --shadow-lg: 0 40px 80px -40px rgba(18, 18, 18, 0.35);
 
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --dur-fast: 140ms;
