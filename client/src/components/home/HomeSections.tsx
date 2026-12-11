@@ -66,17 +66,14 @@ export function HomeHero() {
 
         <div className={styles.heroCards}>
           <div className={styles.heroFeature}>
-            <svg className={styles.heroRings} viewBox="0 0 400 400" aria-hidden="true">
-              <circle cx="200" cy="200" r="176" fill="#121A6B" />
-              <circle cx="200" cy="200" r="168" fill="none" stroke="#FF5A1F" strokeWidth="22" strokeDasharray="14 10" />
-              <circle cx="200" cy="200" r="140" fill="#1C2690" />
-            </svg>
             <img
-              className={styles.heroTyre}
-              src="/home/tyre-roadstar.webp"
-              alt="Truck tyre with the Roadstar tread"
-              width={654}
-              height={900}
+              className={styles.heroPhoto}
+              src="/home/hero-wet-road-1200.webp"
+              srcSet="/home/hero-wet-road-800.webp 800w, /home/hero-wet-road-1200.webp 1200w"
+              sizes="(max-width: 900px) 100vw, 45vw"
+              alt="Tyre with its tread grooves highlighted in orange, rolling through water"
+              width={1200}
+              height={923}
               {...{ fetchpriority: "high" }}
             />
             <div className={styles.heroFeatureText}>
@@ -161,7 +158,16 @@ export function ProductBento() {
           <Reveal as="article" className={`${styles.card} ${styles.cardFlag}`} data-tone={first.tone}>
             <span className={styles.lbl}>{first.n}</span>
             {first.image && (
-              <img className={styles.flagImg} src={first.image} alt="Retreaded truck tyre" width={605} height={900} loading="lazy" />
+              <img
+                className={styles.flagImg}
+                src={`${first.image}-1200.webp`}
+                srcSet={`${first.image}-800.webp 800w, ${first.image}-1200.webp 1200w`}
+                sizes="(max-width: 560px) 100vw, (max-width: 900px) 66vw, 34vw"
+                alt="Close-up of tread blocks, outlined in orange"
+                width={1200}
+                height={923}
+                loading="lazy"
+              />
             )}
             <div className={styles.cardBody}>
               <h3 className={styles.flagTitle}>{first.title}</h3>

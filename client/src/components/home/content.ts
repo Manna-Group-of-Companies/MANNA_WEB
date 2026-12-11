@@ -35,7 +35,8 @@ export const productLines: ProductLine[] = [
       'Hot-cure and precured (PCTR) retreading in radial, nylon and off-road builds. Sizes from 1000×20 and 1100×20 to 295R22.5 and 17.5×25.',
     href: '/products?category=retreading',
     tone: 'orange',
-    image: '/home/tyre-transport.webp',
+    /** Base path; the bento adds `-800.webp` / `-1200.webp`. */
+    image: '/home/retread-tread-closeup',
   },
   {
     n: '02',
